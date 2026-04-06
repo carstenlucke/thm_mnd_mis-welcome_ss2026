@@ -1,0 +1,797 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Welcome — M.Sc. Business Information Systems (English Track) — SS 2026</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/5.2.1/reveal.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/5.2.1/theme/white.min.css">
+    <style>
+        :root {
+            --thm-green: #80BA24;
+            --thm-grey: #4A5C66;
+            --thm-red: #9C132E;
+            --thm-yellow: #F4AA00;
+            --thm-lightblue: #00B8E4;
+            --thm-blue: #002878;
+            --thm-white: #FFFFFF;
+            --thm-bg-light: #F7F9FA;
+            --r-main-font: 'Calibri', 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+            --r-heading-font: 'Calibri', 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+            --r-heading-color: var(--thm-grey);
+            --r-main-color: #333;
+            --r-link-color: var(--thm-green);
+            --r-link-color-hover: #6a9e1e;
+            --r-heading-text-transform: none;
+        }
+
+        .reveal {
+            font-size: 40px;
+        }
+
+        .reveal h1, .reveal h2, .reveal h3 {
+            color: var(--thm-grey);
+            font-weight: 700;
+            text-align: left;
+        }
+
+        .reveal h2 {
+            font-size: 1.6em;
+            border-bottom: 4px solid var(--thm-green);
+            padding-bottom: 0.2em;
+            margin-bottom: 0.6em;
+        }
+
+        .reveal h3 {
+            font-size: 1.2em;
+            color: var(--thm-grey);
+        }
+
+        .reveal section {
+            text-align: left;
+            overflow: hidden !important;
+        }
+
+        /* Footer bar on every slide */
+        .reveal .slides section::after {
+            content: '';
+            position: absolute;
+            bottom: -40px;
+            left: -60px;
+            right: -60px;
+            height: 5px;
+            background: var(--thm-green);
+        }
+
+        /* THM logo on content slides */
+        .reveal .slides section.content-slide::before {
+            content: '';
+            position: absolute;
+            top: 0px;
+            right: 0px;
+            width: 140px;
+            height: 50px;
+            background: url('https://www.thm.de/_thm/logos/thm.svg') no-repeat center;
+            background-size: contain;
+        }
+
+        /* Dark slides (title + closing) */
+        .reveal .slides section.dark-slide {
+            color: var(--thm-white);
+            text-align: center;
+        }
+
+        .reveal .slides section.dark-slide h1,
+        .reveal .slides section.dark-slide h2,
+        .reveal .slides section.dark-slide h3 {
+            color: var(--thm-white);
+            border-bottom: none;
+            text-align: center;
+        }
+
+        .reveal .slides section.dark-slide::after {
+            background: var(--thm-green);
+            height: 6px;
+        }
+
+        .reveal .slides section.dark-slide a {
+            color: var(--thm-green);
+        }
+
+        .thm-logo-large {
+            width: 300px;
+            margin-bottom: 0.5em;
+            filter: brightness(0) invert(1);
+        }
+
+        .title-subtitle {
+            font-size: 1.3em;
+            font-weight: 700;
+            color: var(--thm-green);
+            margin: 0.2em 0;
+        }
+
+        .title-info {
+            font-size: 0.7em;
+            opacity: 0.85;
+            margin-top: 0.8em;
+            line-height: 1.6;
+        }
+
+        .title-divider {
+            width: 200px;
+            height: 4px;
+            background: var(--thm-green);
+            margin: 0.6em auto;
+            border: none;
+        }
+
+        /* Tables */
+        .reveal table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.75em;
+            margin: 0.5em 0;
+        }
+
+        .reveal table thead th {
+            background: var(--thm-green);
+            color: white;
+            padding: 0.5em 0.8em;
+            text-align: left;
+            font-weight: 600;
+        }
+
+        .reveal table tbody td {
+            padding: 0.4em 0.8em;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        .reveal table tbody tr:nth-child(even) {
+            background: #f5f7f8;
+        }
+
+        .reveal table tbody tr:hover {
+            background: #eef5e0;
+        }
+
+        .reveal table tbody tr.semester-total {
+            background: var(--thm-green) !important;
+            color: white;
+            font-weight: 700;
+        }
+
+        .reveal table tbody tr.semester-total td {
+            border-bottom: none;
+            padding: 0.5em 0.8em;
+        }
+
+        /* Cards */
+        .card-container {
+            display: flex;
+            gap: 1.2em;
+            margin-top: 0.5em;
+        }
+
+        .card {
+            flex: 1;
+            background: var(--thm-bg-light);
+            border-left: 5px solid var(--thm-green);
+            border-radius: 4px;
+            padding: 0.8em 1em;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+        }
+
+        .card h3 {
+            font-size: 0.9em;
+            margin: 0 0 0.3em 0;
+            color: var(--thm-grey);
+        }
+
+        .card .lecturer {
+            font-size: 0.7em;
+            color: var(--thm-green);
+            font-weight: 600;
+            margin-bottom: 0.4em;
+        }
+
+        .card p, .card ul {
+            font-size: 0.7em;
+            margin: 0.3em 0;
+            line-height: 1.5;
+        }
+
+        /* Warning box */
+        .warning-box {
+            background: #fdf2f4;
+            border-left: 5px solid var(--thm-red);
+            border-radius: 4px;
+            padding: 0.6em 1em;
+            margin: 0.8em 0;
+            font-size: 0.8em;
+        }
+
+        .warning-box strong {
+            color: var(--thm-red);
+        }
+
+        /* Info box */
+        .info-box {
+            background: #e8f8fd;
+            border-left: 5px solid var(--thm-lightblue);
+            border-radius: 4px;
+            padding: 0.6em 1em;
+            margin: 0.8em 0;
+            font-size: 0.8em;
+        }
+
+        .info-box strong {
+            color: var(--thm-lightblue);
+        }
+
+        /* Highlight box */
+        .highlight-box {
+            background: var(--thm-green);
+            color: white;
+            border-radius: 6px;
+            padding: 0.6em 1.2em;
+            display: inline-block;
+            font-size: 1em;
+            font-weight: 700;
+            margin: 0.5em 0;
+        }
+
+        /* Link cards */
+        .link-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0.8em;
+            margin-top: 0.5em;
+        }
+
+        .link-card {
+            background: var(--thm-bg-light);
+            border-left: 4px solid var(--thm-green);
+            border-radius: 4px;
+            padding: 0.5em 0.8em;
+            box-shadow: 0 1px 4px rgba(0,0,0,0.06);
+        }
+
+        .link-card h4 {
+            margin: 0 0 0.2em 0;
+            font-size: 0.82em;
+            color: var(--thm-grey);
+        }
+
+        .link-card a {
+            font-size: 0.68em;
+            word-break: break-all;
+        }
+
+        .link-card .link-note {
+            font-size: 0.65em;
+            color: #888;
+            font-style: italic;
+        }
+
+        /* Agenda list */
+        .agenda-list {
+            list-style: none !important;
+            padding: 0 !important;
+            margin: 0 !important;
+            margin-left: 0 !important;
+        }
+
+        .agenda-list li {
+            padding: 0.35em 0 0.35em 1.8em;
+            position: relative;
+            font-size: 0.85em;
+            border-bottom: 1px solid #eee;
+        }
+
+        .agenda-list li:last-child {
+            border-bottom: none;
+        }
+
+        .agenda-list li::before {
+            content: attr(data-num);
+            position: absolute;
+            left: 0;
+            width: 1.3em;
+            height: 1.3em;
+            background: var(--thm-green);
+            color: white;
+            border-radius: 50%;
+            text-align: center;
+            font-size: 0.75em;
+            line-height: 1.3em;
+            font-weight: 700;
+            top: 50%;
+            transform: translateY(-50%);
+        }
+
+        /* Checklist */
+        .check-list {
+            list-style: none !important;
+            padding: 0 !important;
+            margin-left: 0 !important;
+        }
+
+        .check-list li {
+            padding: 0.45em 0 0.45em 2em;
+            position: relative;
+            font-size: 0.8em;
+        }
+
+        .check-list li::before {
+            content: '\2610';
+            position: absolute;
+            left: 0;
+            color: var(--thm-green);
+            font-weight: 400;
+            font-size: 1.3em;
+            top: 50%;
+            transform: translateY(-50%);
+        }
+
+        /* Schedule change */
+        .strikethrough {
+            text-decoration: line-through;
+            color: var(--thm-red);
+            opacity: 0.7;
+        }
+
+        .new-date {
+            color: var(--thm-green);
+            font-weight: 700;
+        }
+
+        /* Contact card */
+        .contact-card {
+            background: var(--thm-bg-light);
+            border-radius: 8px;
+            padding: 1em 1.5em;
+            display: inline-block;
+            margin: 0.5em 0;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+            text-align: center;
+        }
+
+        .contact-card .name {
+            font-size: 1em;
+            font-weight: 700;
+            color: var(--thm-grey);
+        }
+
+        .contact-card .details {
+            font-size: 0.7em;
+            color: #666;
+            margin-top: 0.3em;
+            line-height: 1.6;
+        }
+
+        /* QR section */
+        .qr-section {
+            text-align: center;
+        }
+
+        .qr-section img {
+            max-width: 280px;
+            border: 8px solid white;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.12);
+            border-radius: 8px;
+            margin: 0.4em 0;
+        }
+
+        .qr-url {
+            font-size: 0.6em;
+            color: var(--thm-green);
+            font-weight: 600;
+            word-break: break-all;
+        }
+
+        /* Questions slide */
+        .big-question {
+            font-size: 3em;
+            color: var(--thm-grey);
+            font-weight: 700;
+            text-align: center;
+            margin: 0.3em 0;
+        }
+
+        /* Footnote */
+        .footnote {
+            font-size: 0.55em;
+            color: #999;
+            margin-top: 0.8em;
+        }
+
+        /* Slide number styling */
+        .reveal .slide-number {
+            color: var(--thm-grey);
+            font-size: 14px;
+            font-family: var(--r-main-font);
+        }
+
+        /* Print styles */
+        @media print {
+            .reveal .slides section::after {
+                display: none;
+            }
+        }
+
+        /* Five-column link grid for service slide */
+        .link-grid-wide {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0.6em;
+            margin-top: 0.4em;
+        }
+
+        .link-card.full-width {
+            grid-column: 1 / -1;
+        }
+    </style>
+</head>
+<body>
+    <div class="reveal">
+        <div class="slides">
+
+            <!-- ==================== SLIDE 1: TITLE ==================== -->
+            <section class="dark-slide" data-background-color="#4A5C66">
+                <img src="https://www.thm.de/_thm/logos/thm.svg" alt="THM Logo" class="thm-logo-large">
+                <h1 style="font-size: 1.4em; margin-top: 0.2em;">Welcome to the Master's Program<br>in Business Information Systems</h1>
+                <div class="title-subtitle">English Track / Advanced Analytics</div>
+                <hr class="title-divider">
+                <div style="font-size: 0.85em; margin-top: 0.3em;">Summer Semester 2026 &mdash; First Semester Orientation</div>
+                <div class="title-info">
+                    Tuesday, April 7, 2026 &ensp;|&ensp; Room A3.2.10<br>
+                    Prof. Dr. Carsten Lucke, Program Director
+                </div>
+            </section>
+
+            <!-- ==================== SLIDE 2: AGENDA ==================== -->
+            <section class="content-slide">
+                <h2>Today's Agenda</h2>
+                <ol class="agenda-list">
+                    <li data-num="1">Welcome &amp; Key Dates</li>
+                    <li data-num="2">Study Program Overview</li>
+                    <li data-num="3">Compulsory Modules</li>
+                    <li data-num="4">Elective Courses (Summer Semester 2026)</li>
+                    <li data-num="5">Schedule Changes</li>
+                    <li data-num="6">Examination Regulations</li>
+                    <li data-num="7">Important Links &amp; Resources</li>
+                    <li data-num="8">First-Semester Survey</li>
+                    <li data-num="9">Q&amp;A</li>
+                </ol>
+            </section>
+
+            <!-- ==================== SLIDE 3: WELCOME ==================== -->
+            <section class="content-slide">
+                <h2>Welcome!</h2>
+                <p>We are pleased that you have chosen the <strong>Master's Program in Business Information Systems (English Track)</strong> at THM.</p>
+                <p>We wish you a great start into your studies and a productive semester ahead.</p>
+                <div style="margin-top: 1em;">
+                    <div class="highlight-box">
+                        Lectures begin: Monday, April 13, 2026
+                    </div>
+                </div>
+                <p style="font-size: 0.75em; margin-top: 0.8em; color: #666;">
+                    Please make sure to check your timetable on the <a href="https://www.thm.de/organizer/" target="_blank">THM Organizer</a> and register for your courses as soon as possible.
+                </p>
+            </section>
+
+            <!-- ==================== SLIDE 4: STUDY PROGRAM ==================== -->
+            <section class="content-slide" style="overflow-y: auto !important;">
+                <h2>Study Program Overview</h2>
+                <p style="font-size: 0.72em; margin-bottom: 0.4em;">The standard study period is three semesters. In the first semester, students choose five elective modules matching their specialization. The second semester includes a project, a seminar, and a business simulation with case study. The third semester is dedicated to the Master's thesis.</p>
+                <table style="font-size: 0.52em;">
+                    <thead>
+                        <tr>
+                            <th style="width: 10%; text-align: center;">Sem.</th>
+                            <th style="width: 58%;">Module</th>
+                            <th style="width: 16%; text-align: center;">SWS</th>
+                            <th style="width: 16%; text-align: center;">CrP</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td style="text-align:center; font-weight:700;">1.</td><td>Elective Module</td><td style="text-align:center;">4</td><td style="text-align:center;">6</td></tr>
+                        <tr><td></td><td>Elective Module</td><td style="text-align:center;">4</td><td style="text-align:center;">6</td></tr>
+                        <tr><td></td><td>Elective Module</td><td style="text-align:center;">4</td><td style="text-align:center;">6</td></tr>
+                        <tr><td></td><td>Elective Module</td><td style="text-align:center;">4</td><td style="text-align:center;">6</td></tr>
+                        <tr><td></td><td>Elective Module</td><td style="text-align:center;">4</td><td style="text-align:center;">6</td></tr>
+                        <tr class="semester-total"><td></td><td>Total 1st Semester</td><td style="text-align:center;">20</td><td style="text-align:center;">30</td></tr>
+                        <tr><td style="text-align:center; font-weight:700;">2.</td><td>Wirtschaftsinformatik-Projekt</td><td style="text-align:center;">6</td><td style="text-align:center;">12</td></tr>
+                        <tr><td></td><td>Wirtschaftsinformatik-Seminar</td><td style="text-align:center;">2</td><td style="text-align:center;">6</td></tr>
+                        <tr><td></td><td>Planspiel + Fallstudie</td><td style="text-align:center;">4</td><td style="text-align:center;">6</td></tr>
+                        <tr><td></td><td>Elective Module</td><td style="text-align:center;">4</td><td style="text-align:center;">6</td></tr>
+                        <tr class="semester-total"><td></td><td>Total 2nd Semester</td><td style="text-align:center;">16</td><td style="text-align:center;">30</td></tr>
+                        <tr><td style="text-align:center; font-weight:700;">3.</td><td>Master's Thesis with Colloquium</td><td style="text-align:center;">&ndash;</td><td style="text-align:center;">30</td></tr>
+                        <tr class="semester-total"><td></td><td>Total 3rd Semester</td><td style="text-align:center;">&ndash;</td><td style="text-align:center;">30</td></tr>
+                    </tbody>
+                </table>
+                <p class="footnote">SWS = weekly teaching hours (45 min/week) &ensp;|&ensp; CrP = Credit Points &ensp;|&ensp; Total: 90 CrP</p>
+            </section>
+
+            <!-- ==================== SLIDE 5: COMPULSORY MODULES ==================== -->
+            <section class="content-slide">
+                <h2>Compulsory Modules</h2>
+                <p>The following modules are <strong>compulsory</strong> for all students in the Master's program:</p>
+                <div class="card-container">
+                    <div class="card">
+                        <h3>Wirtschaftsinformatik-Projekt</h3>
+                        <div class="lecturer">WK_2104 &ensp;|&ensp; 4 SWS &ensp;|&ensp; 3 CrP</div>
+                        <p>The lecturer assigns a project topic.</p>
+                    </div>
+                    <div class="card">
+                        <h3>Wirtschaftsinformatik-Seminar</h3>
+                        <div class="lecturer">WK_2120 &ensp;|&ensp; 4 SWS &ensp;|&ensp; 6 CrP</div>
+                        <p>Academic seminar with written paper and presentation.</p>
+                    </div>
+                </div>
+                <div class="warning-box">
+                    <strong>Important:</strong> This summer semester, the WI-Projekt and WI-Seminar are only offered as part of the <strong>German-language track</strong>. However, you may ask the lecturers if there are still available topics and capacity. <strong>Starting Winter Semester 2026/27</strong>, both courses will be officially offered for the English Track.
+                    <br><br>
+                    Follow announcements in the <strong>Program Forum</strong>: <a href="https://moodle.thm.de/course/view.php?id=2275" target="_blank" style="color: var(--thm-red);">moodle.thm.de/course/view.php?id=2275</a>
+                </div>
+            </section>
+
+            <!-- ==================== SLIDE 6: ELECTIVE OVERVIEW ==================== -->
+            <section class="content-slide">
+                <h2>Elective Courses &mdash; Summer Semester 2026</h2>
+                <p style="font-size: 0.8em; margin-bottom: 0.3em;">English Track &mdash; all courses taught in English</p>
+                <table>
+                    <thead>
+                        <tr>
+                            <th style="width: 45%;">Course</th>
+                            <th style="width: 28%;">Lecturer(s)</th>
+                            <th>Email</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Advanced Analytics</td>
+                            <td>Michael Guckert</td>
+                            <td><a href="mailto:michael.guckert@mnd.thm.de">michael.guckert@mnd.thm.de</a></td>
+                        </tr>
+                        <tr>
+                            <td>Current Topics in Business Information Systems</td>
+                            <td>Oliver Hein</td>
+                            <td><a href="mailto:oliver.hein@mnd.thm.de">oliver.hein@mnd.thm.de</a></td>
+                        </tr>
+                        <tr>
+                            <td>Applied Quantitative Methods</td>
+                            <td>Oliver Hein</td>
+                            <td><a href="mailto:oliver.hein@mnd.thm.de">oliver.hein@mnd.thm.de</a></td>
+                        </tr>
+                        <tr>
+                            <td>Automotive Cyber Security Academy<br><span style="font-size:0.85em; color:#888;">Blended Intensive Program Course</span></td>
+                            <td>Rahamatullah Khondoker</td>
+                            <td><a href="mailto:rahamatullah.khondoker@mnd.thm.de">rahamatullah.khondoker@mnd.thm.de</a></td>
+                        </tr>
+                        <tr>
+                            <td>AI-based Image Processing</td>
+                            <td>J. Hannig, M. Guckert, N. Stein</td>
+                            <td><a href="mailto:jennifer.hannig@mnd.thm.de">jennifer.hannig@mnd.thm.de</a></td>
+                        </tr>
+                        <tr>
+                            <td>Machine Learning</td>
+                            <td>Michael Guckert</td>
+                            <td><a href="mailto:michael.guckert@mnd.thm.de">michael.guckert@mnd.thm.de</a></td>
+                        </tr>
+                    </tbody>
+                </table>
+                <p class="footnote">You need to choose 5 elective modules in your first semester (30 CrP).</p>
+            </section>
+
+            <!-- ==================== SLIDE 7: SCHEDULE CHANGE ==================== -->
+            <section class="content-slide">
+                <h2>Schedule Change</h2>
+                <div class="warning-box" style="font-size: 0.9em;">
+                    <strong>Important Notice &mdash; AI-based Image Processing</strong>
+                </div>
+                <div style="margin-top: 0.8em;">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Change</th>
+                                <th>Date</th>
+                                <th>Time</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Cancelled</strong></td>
+                                <td><span class="strikethrough">April 23, 2026</span></td>
+                                <td>&mdash;</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Replacement</strong></td>
+                                <td class="new-date">April 30, 2026</td>
+                                <td class="new-date">8:00 &ndash; 15:30</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Additional session</strong><br><span style="font-size:0.85em; color:#888;">(project week)</span></td>
+                                <td class="new-date">May 28, 2026</td>
+                                <td class="new-date">9:45 &ndash; 13:00</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="info-box" style="margin-top: 0.6em;">
+                    <strong>Tip:</strong> Always check the <a href="https://www.thm.de/organizer/" target="_blank">THM Organizer</a> for the latest schedule and room information.
+                </div>
+                <div class="card" style="margin-top: 0.5em; border-left-color: var(--thm-yellow);">
+                    <h3 style="font-size: 0.75em;">FAQ: Course not listed in THM Organizer?</h3>
+                    <p>Some courses are not held weekly but as <strong>block seminars</strong> and may therefore not appear in the THM Organizer. If this applies to a course you wish to attend, please contact the lecturer directly.</p>
+                </div>
+            </section>
+
+            <!-- ==================== SLIDE 11: EXAMINATION REGULATIONS ==================== -->
+            <section class="content-slide">
+                <h2>Module Handbook &amp; Examination Regulations</h2>
+                <p>Please familiarize yourself with the following documents:</p>
+                <div class="card-container">
+                    <div class="card">
+                        <h3>Module Handbook <em>(Modulhandbuch)</em></h3>
+                        <p>Contains detailed descriptions of all modules, learning outcomes, and assessment methods.</p>
+                    </div>
+                    <div class="card">
+                        <h3>Examination Regulations <em>(Pr&uuml;fungsordnung / PO)</em></h3>
+                        <p>Defines rules for exams, credit transfer, registration deadlines, and grading policies.</p>
+                    </div>
+                </div>
+                <div class="info-box" style="margin-top: 0.8em;">
+                    <strong>Questions about examination regulations or credit transfer?</strong><br><br>
+                    Contact the Chair of the Examination Board:<br><br>
+                    <strong style="color: var(--thm-grey);">Prof. Dr. Harald Ritz</strong> &mdash; <a href="mailto:harald.ritz@mni.thm.de">harald.ritz@mni.thm.de</a>
+                </div>
+            </section>
+
+            <!-- ==================== SLIDE 12: LINKS - GETTING STARTED ==================== -->
+            <section class="content-slide">
+                <h2>Important Links &mdash; Getting Started</h2>
+                <p style="font-size: 0.7em; color: var(--thm-grey); margin-bottom: 0.2em; font-weight: 600;">THM General</p>
+                <div class="link-grid" style="margin-bottom: 0.8em;">
+                    <div class="link-card" style="border-left-color: var(--thm-grey);">
+                        <h4>First-Semester Portal <em>(Ersti-Seite)</em></h4>
+                        <a href="https://www.thm.de/ersti/" target="_blank">www.thm.de/ersti/</a>
+                        <div class="link-note">In German &mdash; use Google Translate if needed</div>
+                    </div>
+                    <div class="link-card" style="border-left-color: var(--thm-grey);">
+                        <h4>STEP Online Portal</h4>
+                        <a href="https://www.thm.de/ersti/step.html" target="_blank">www.thm.de/ersti/step.html</a>
+                        <div class="link-note">Orientation resources and campus guide</div>
+                    </div>
+                </div>
+                <p style="font-size: 0.7em; color: var(--thm-green); margin-bottom: 0.2em; font-weight: 600;">Program-Specific</p>
+                <div class="link-grid">
+                    <div class="link-card">
+                        <h4>Moodle First-Semester Course</h4>
+                        <a href="https://moodle.thm.de/course/view.php?id=8591" target="_blank">moodle.thm.de/course/view.php?id=8591</a>
+                        <div class="link-note">Course materials, lecturer info, Moodle links</div>
+                    </div>
+                    <div class="link-card">
+                        <h4>MND First-Semester Info</h4>
+                        <a href="https://www.thm.de/mnd/studium/service/informationen-fuer-erstsemester" target="_blank">thm.de/mnd/.../informationen-fuer-erstsemester</a>
+                        <div class="link-note">Department-specific information</div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ==================== SLIDE 13: LINKS - SERVICES ==================== -->
+            <section class="content-slide">
+                <h2>Important Links &mdash; University Services</h2>
+                <div class="link-grid-wide">
+                    <div class="link-card full-width" style="border-left-color: var(--thm-green); border-left-width: 6px; background: #f0f7e4;">
+                        <h4 style="color: var(--thm-green);">Program Forum &mdash; Stay informed!</h4>
+                        <a href="https://moodle.thm.de/course/view.php?id=2275" target="_blank">moodle.thm.de/course/view.php?id=2275</a>
+                        <div class="link-note">News, announcements, and course updates &mdash; check regularly</div>
+                    </div>
+                    <div class="link-card">
+                        <h4>University Library (English)</h4>
+                        <a href="https://www.thm.de/bibliothek/en/" target="_blank">www.thm.de/bibliothek/en/</a>
+                        <div class="link-note">Library services, opening hours, catalog</div>
+                    </div>
+                    <div class="link-card">
+                        <h4>Library Tutorial</h4>
+                        <a href="https://thm-bibliothek.atlassian.net/wiki/spaces/bibtutorial/pages/54722564/1.1+Einf+hrung" target="_blank">thm-bibliothek.atlassian.net/wiki/...</a>
+                        <div class="link-note">How to use library resources</div>
+                    </div>
+                    <div class="link-card">
+                        <h4>International Office</h4>
+                        <a href="https://www.thm.de/site/international/welcome-stay/willkommen-aktuelles-welcome-and-stay.html" target="_blank">thm.de/.../welcome-and-stay</a>
+                        <div class="link-note">Housing, financing, German courses, residence permit</div>
+                    </div>
+                    <div class="link-card">
+                        <h4>Discover Mittelhessen &amp; THM</h4>
+                        <a href="https://go.thm.de/discover" target="_blank">go.thm.de/discover</a>
+                        <div class="link-note">Explore the region and your university</div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ==================== SLIDE 14: SURVEY ==================== -->
+            <section class="content-slide">
+                <h2>First-Semester Survey</h2>
+                <p style="font-size: 0.85em;">Please take a few minutes to complete the first-semester survey. Your feedback helps us improve the program.</p>
+                <div class="info-box">
+                    <strong>How to switch to English:</strong> Click the <strong>British flag icon</strong> (top right corner), then select the <strong>English variant</strong> of "Wirtschaftsinformatik Master".
+                </div>
+                <div class="qr-section" style="margin-top: 0.5em;">
+                    <img src="Qtl4bsAZMVg0Raj2.png" alt="QR Code — First-Semester Survey">
+                    <div class="qr-url">
+                        <a href="https://evasys2.its.thm.de/evasys/online.php?p=MASTER2026" target="_blank">https://evasys2.its.thm.de/evasys/online.php?p=MASTER2026</a>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ==================== SLIDE 15: TIPS ==================== -->
+            <section class="content-slide">
+                <h2>Tips for a Successful Start</h2>
+                <ul class="check-list">
+                    <li>Enroll in the <strong>Moodle first-semester course</strong> today</li>
+                    <li>Check the <strong>timetable</strong> and register for your courses</li>
+                    <li>Explore the <strong>STEP portal</strong> for orientation resources</li>
+                    <li>Visit the <strong>International Office</strong> if you need help with housing, residence permit, or German courses</li>
+                    <li>Join the <strong>Program Forum</strong> on Moodle for announcements and news</li>
+                    <li>Get your <strong>THM study card</strong> (THM-Card) activated</li>
+                    <li>Set up your <strong>THM email account</strong> and check it regularly</li>
+                    <li>Take the <strong>first-semester survey</strong> &mdash; your feedback matters!</li>
+                </ul>
+            </section>
+
+            <!-- ==================== SLIDE 16: QUESTIONS ==================== -->
+            <section class="content-slide">
+                <div class="big-question" style="margin-top: 1em;">Questions?</div>
+                <div style="text-align: center; margin-top: 1em;">
+                    <div class="contact-card">
+                        <div class="name">Prof. Dr. Carsten Lucke</div>
+                        <div class="details">
+                            Program Director &mdash; M.Sc. Business Information Systems<br>
+                            <a href="mailto:carsten.lucke@mnd.thm.de">carsten.lucke@mnd.thm.de</a><br>
+                            Room B1 0.13a &ensp;|&ensp; Tel: +49 6031 604-3490
+                        </div>
+                    </div>
+                </div>
+                <p style="text-align: center; font-size: 0.7em; color: #888; margin-top: 0.8em;">
+                    For course-specific questions, please contact the respective lecturers directly.<br>
+                    Program Forum: <a href="https://moodle.thm.de/course/view.php?id=2275" target="_blank">moodle.thm.de/course/view.php?id=2275</a>
+                </p>
+            </section>
+
+            <!-- ==================== SLIDE 17: CLOSING ==================== -->
+            <section class="dark-slide" data-background-color="#4A5C66">
+                <img src="https://www.thm.de/_thm/logos/thm.svg" alt="THM Logo" class="thm-logo-large">
+                <hr class="title-divider">
+                <h2 style="font-size: 1.5em; margin-top: 0.3em;">We wish you a successful start<br>to your studies!</h2>
+                <p style="font-size: 0.8em; margin-top: 1em;">
+                    <a href="mailto:carsten.lucke@mnd.thm.de">carsten.lucke@mnd.thm.de</a><br>
+                    <a href="https://moodle.thm.de/course/view.php?id=2275" target="_blank">Program Forum</a>
+                </p>
+                <p style="font-size: 0.65em; opacity: 0.6; margin-top: 1.5em;">
+                    Technische Hochschule Mittelhessen<br>
+                    Fachbereich MND &mdash; Campus Friedberg
+                </p>
+            </section>
+
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/5.2.1/reveal.min.js"></script>
+    <script>
+        Reveal.initialize({
+            hash: true,
+            slideNumber: 'c/t',
+            width: 1920,
+            height: 1080,
+            margin: 0.12,
+            center: false,
+            transition: 'slide',
+            transitionSpeed: 'default',
+            backgroundTransition: 'fade',
+            pdfSeparateFragments: false
+        });
+    </script>
+</body>
+</html>
